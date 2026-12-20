@@ -3,8 +3,6 @@ package com.mohit.app;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.net.InetAddress;
-import java.time.LocalDateTime;
 import java.util.Map;
 
 @RestController
@@ -12,26 +10,38 @@ public class HomeController {
 
     @GetMapping(value = "/", produces = "text/html")
     public String home() {
-        String pod = "unknown";
-        try {
-            pod = InetAddress.getLocalHost().getHostName();
-        } catch (Exception ignored) {
-            // hostname not available, keep "unknown"
-        }
         return """
                 <!DOCTYPE html>
-                <html>
-                <head><title>My K8S App</title></head>
-                <body style="font-family:Arial,sans-serif;text-align:center;margin-top:60px;background:#f4f8ff;">
-                  <h1 style="color:#1a56db;">Hello from Mohit Gadilohar</h1>
-                  <h2>Jenkins + Kubernetes Deployment</h2>
-                  <p>App is running successfully.</p>
-                  <p><b>Pod / Host:</b> %s</p>
-                  <p><b>Time:</b> %s</p>
-                  <p>Health check: <a href="/health">/health</a></p>
+                <html lang="en">
+                <head>
+                <meta charset="UTF-8">
+                <meta name="viewport" content="width=device-width, initial-scale=1">
+                <title>Jenkins CI/CD DemoApp</title>
+                <style>
+                  *{box-sizing:border-box}
+                  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+                       background:#0a1628;font-family:Arial,Helvetica,sans-serif;padding:20px}
+                  .card{background:#0f2233;border:1px solid #1b3a52;border-radius:14px;
+                        padding:36px 40px;max-width:560px;width:100%;
+                        box-shadow:0 18px 40px rgba(0,0,0,.45)}
+                  .badge{display:inline-block;background:#0d3b2e;color:#2ee6a8;
+                         padding:6px 14px;border-radius:999px;font-size:13px;font-weight:bold}
+                  h1{color:#2dd4bf;margin:22px 0 14px;font-size:34px}
+                  p{color:#c7d5e8;line-height:1.6;font-size:16px}
+                  .pipeline{color:#7dd3fc;font-size:14px;margin-top:26px}
+                  .pipeline b{color:#c7d5e8}
+                </style>
+                </head>
+                <body>
+                  <main class="card">
+                    <span class="badge">Application is running</span>
+                    <h1>Jenkins CI/CD DemoApp</h1>
+                    <p>This Spring Boot application was built with Maven, packaged with Docker, and is ready to deploy on Kubernetes.</p>
+                    <p class="pipeline"><b>Pipeline:</b> GitHub &rarr; Jenkins &rarr; Maven &rarr; SonarQube &rarr; Docker Hub &rarr; Kubernetes</p>
+                  </main>
                 </body>
                 </html>
-                """.formatted(pod, LocalDateTime.now());
+                """;
     }
 
     @GetMapping("/health")
